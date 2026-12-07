@@ -1,34 +1,66 @@
-SmartAudit AI
-Plataforma de auditoría de seguridad cloud que combina análisis estático de infraestructura AWS con remediación inteligente generada por IA.
+# SmartAudit AI
 
-Trabajo de Fin de Grado — Ingeniería Informática, Universidad de Salamanca (2026).
+A cloud security auditing platform that combines static analysis of AWS infrastructure with AI-powered security analysis and intelligent remediation recommendations.
 
-✅ Funcionalidades implementadas
-Autenticación con verificación de email y recuperación de contraseña
-Conexión a cuentas AWS mediante STS AssumeRole (rol de solo lectura), con guía integrada para crearlo
-Escaneo de recursos EC2, S3 e IAM, con auto-detección de regiones
-Detección de vulnerabilidades de seguridad mediante análisis estático (reglas IAM/EC2/S3)
-Análisis con IA (Google Gemini) usando contexto de negocio aportado por el usuario, sin duplicar lo ya detectado por el análisis estático
-Generación de recomendaciones y comandos AWS CLI de remediación por vulnerabilidad
-Escaneo en segundo plano con Celery + RabbitMQ
-Notificaciones de progreso en tiempo real con SSE
-Historial de auditorías por cuenta, con comparativa entre auditorías y panel de KPIs
-🧠 Pendiente / mejoras futuras
-Cobertura de tests sobre controllers, services, scanners y factories (hoy solo cubiertos los analyzers)
-Soporte para Azure/GCP (la arquitectura ya está preparada vía Factory, falta la implementación concreta)
-🛠️ Stack
-Backend: FastAPI, Celery, RabbitMQ, MongoDB, Boto3, Google Gemini API Frontend: Vue 3, PrimeVue, Pinia, Vue Router
+Bachelor's Final Degree Project — Computer Engineering, University of Salamanca (2026).
 
-🚀 Instalación rápida
+## ✅ Implemented Features
+
+- User authentication with email verification and password recovery.
+- Secure connection to AWS accounts through STS AssumeRole using a read-only IAM role, with an integrated setup guide.
+- Automated scanning of EC2, S3, and IAM resources, including automatic AWS region detection.
+- Detection of security vulnerabilities and misconfigurations through rule-based static analysis (IAM, EC2, and S3).
+- AI-powered security analysis using Google Gemini and user-provided business context, without duplicating findings from static analysis.
+- Generation of remediation recommendations and AWS CLI commands for individual security findings.
+- Asynchronous background scanning using Celery and RabbitMQ.
+- Real-time scan progress updates through Server-Sent Events (SSE).
+- Audit history for each AWS account, including comparisons between previous audits and a KPI dashboard.
+
+## 🧠 Roadmap & Future Improvements
+
+- Expand automated test coverage to controllers, services, scanners, and factories. Currently, only analyzers are covered.
+- Extend cloud provider support to Microsoft Azure and Google Cloud Platform (GCP). The existing architecture is designed to support additional providers through the Factory design pattern, although their implementations are still pending.
+
+## 🛠️ Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Backend | FastAPI, Celery, RabbitMQ |
+| Frontend | Vue 3, PrimeVue, Pinia, Vue Router |
+| Database | MongoDB |
+| Cloud Integration | AWS, Boto3, STS AssumeRole |
+| Artificial Intelligence | Google Gemini API |
+| Real-time Communication | Server-Sent Events (SSE) |
+
+## 🚀 Quick Start
+
+Clone the repository:
+
+```bash
 git clone https://github.com/firasbahri/Smart-Cloud-Audit.git
 cd Smart-Cloud-Audit
-Consulta el Manual del Programador (Anexo V de la documentación del TFG) para la configuración completa de variables de entorno y puesta en marcha local.
+```
 
-📄 Documentación
-La documentación completa del proyecto —análisis de requisitos, diseño, estimación, plan de seguridad, manual del programador y manual de usuario— se encuentra en la Memoria y los Anexos del TFG.
+Refer to the Developer's Manual (Appendix V of the project documentation) for detailed environment variable configuration and local deployment instructions.
 
-⚠️ Estado
-Trabajo Final de Grado — funcionalidades principales completas
+## 📄 Documentation
 
-👤 Autor
-Mohamed Firas Bahri — Universidad de Salamanca Tutor: Álvaro Lozano Murciego
+The complete project documentation is available in the Bachelor's Final Degree Project report and its appendices, covering:
+
+- Requirements analysis
+- System architecture and design
+- Project estimation and planning
+- Security plan
+- Developer's manual
+- User manual
+
+## ⚠️ Project Status
+
+Bachelor's Final Degree Project — Core functionality completed.
+
+## 👤 Author
+
+**Mohamed Firas Bahri**  
+Computer Engineering — University of Salamanca, Spain
+
+**Academic Supervisor:** Álvaro Lozano Murciego
